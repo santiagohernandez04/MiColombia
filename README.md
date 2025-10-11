@@ -2,6 +2,8 @@
 
 Aplicación Flutter que consume la API de Colombia para mostrar información sobre departamentos, presidentes, atractivos turísticos y aeropuertos del país.
 
+<img width="975" height="490" alt="image" src="https://github.com/user-attachments/assets/42daac30-5bb8-44f6-89d2-f58b03cca405" />
+
 ## Tabla de Contenido
 
 - [Descripción](#descripción)
@@ -10,12 +12,10 @@ Aplicación Flutter que consume la API de Colombia para mostrar información sob
 - [Arquitectura del Proyecto](#arquitectura-del-proyecto)
 - [Paquetes Utilizados](#paquetes-utilizados)
 - [Instalación y Configuración](#instalación-y-configuración)
-- [Rutas Implementadas](#rutas-implementadas)
 - [Estados de la Aplicación](#estados-de-la-aplicación)
 - [Capturas de Pantalla](#capturas-de-pantalla)
 - [Estructura de Carpetas](#estructura-de-carpetas)
 - [Ejemplo de Respuesta JSON](#ejemplo-de-respuesta-json)
-- [GitFlow](#gitflow)
 
 ## Descripción
 
@@ -317,6 +317,27 @@ try {
   );
 }
 ```
+
+## Capturas de Pantalla
+### Homepage
+<img width="231" height="509" alt="image" src="https://github.com/user-attachments/assets/ec3e5f28-2550-474b-b3db-6f4548c5201f" />
+
+### Departamento 
+<img width="265" height="573" alt="image" src="https://github.com/user-attachments/assets/9aca550f-4b2b-442a-97b5-c313190e3c97" />
+<img width="267" height="535" alt="image" src="https://github.com/user-attachments/assets/a27fb3f8-67d1-4cf4-a3a2-63b16493b5d9" />
+
+### Presidentes
+<img width="266" height="578" alt="image" src="https://github.com/user-attachments/assets/3282572d-98fe-4eb5-b4cd-d7f4f1582890" />
+<img width="264" height="581" alt="image" src="https://github.com/user-attachments/assets/d1f425fc-d6e9-43fd-9174-58f0b92af449" />
+
+### Aeropuertos
+<img width="268" height="588" alt="image" src="https://github.com/user-attachments/assets/fbde5b0d-7cfc-46aa-97db-d4345d9e7c58" />
+<img width="261" height="578" alt="image" src="https://github.com/user-attachments/assets/8313d4f6-aced-4919-954f-3d11f0c2a474" />
+
+### Atractivos Turísticos
+<img width="266" height="552" alt="image" src="https://github.com/user-attachments/assets/e48c99ca-7590-46a1-866d-27f894229221" />
+<img width="265" height="553" alt="image" src="https://github.com/user-attachments/assets/c6cb9a04-85b1-4512-8d67-94a4d5bf6955" />
+
 
 ## Estructura de Carpetas
 
