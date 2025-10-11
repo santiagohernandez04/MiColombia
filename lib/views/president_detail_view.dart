@@ -5,6 +5,7 @@ import '../services/api_exception.dart';
 import '../widgets/loading_widget.dart';
 import '../widgets/error_widget.dart';
 import '../widgets/info_row.dart';
+import '../themes/app_theme.dart';
 
 /// Vista de detalle para un presidente específico
 class PresidentDetailView extends StatefulWidget {
@@ -69,141 +70,304 @@ class _PresidentDetailViewState extends State<PresidentDetailView> {
           final president = snapshot.data!;
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Tarjeta de encabezado
-                Card(
-                  color: Theme.of(context).colorScheme.secondary,
-                  child: Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: Column(
-                      children: [
-                        if (president.image != null)
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(60),
-                            child: Image.network(
-                              president.image!,
-                              width: 120,
-                              height: 120,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return const CircleAvatar(
-                                  radius: 60,
-                                  child: Icon(Icons.person, size: 60),
-                                );
-                              },
-                            ),
-                          )
-                        else
-                          const CircleAvatar(
-                            radius: 60,
-                            backgroundColor: Colors.white,
-                            child: Icon(Icons.person, size: 60),
-                          ),
-                        const SizedBox(height: 16),
-                        Text(
-                          president.fullName,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                // Encabezado con gradiente
+                Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    gradient: AppTheme.secondaryGradient,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(32),
+                      bottomRight: Radius.circular(32),
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 10,
+                        offset: Offset(0, 5),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 16),
-
-                // Tarjeta de información
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Información del Mandato',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                        const Divider(),
-                        const SizedBox(height: 8),
-                        InfoRow(
-                          label: 'ID',
-                          value: president.id.toString(),
-                          icon: Icons.fingerprint,
-                        ),
-                        InfoRow(
-                          label: 'Nombre',
-                          value: president.name,
-                          icon: Icons.person,
-                        ),
-                        if (president.lastName != null)
-                          InfoRow(
-                            label: 'Apellido',
-                            value: president.lastName!,
-                            icon: Icons.person_outline,
-                          ),
-                        if (president.politicalParty != null)
-                          InfoRow(
-                            label: 'Partido Político',
-                            value: president.politicalParty!,
-                            icon: Icons.flag,
-                          ),
-                        if (president.startPeriodDate != null)
-                          InfoRow(
-                            label: 'Inicio del Periodo',
-                            value: president.startPeriodDate!,
-                            icon: Icons.calendar_today,
-                          ),
-                        if (president.endPeriodDate != null)
-                          InfoRow(
-                            label: 'Fin del Periodo',
-                            value: president.endPeriodDate!,
-                            icon: Icons.event,
-                          ),
-                        if (president.cityId != null)
-                          InfoRow(
-                            label: 'ID Ciudad',
-                            value: president.cityId.toString(),
-                            icon: Icons.location_city,
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                // Tarjeta de descripción
-                if (president.description != null)
-                  Card(
+                  child: SafeArea(
+                    bottom: false,
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: const EdgeInsets.all(32.0),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            'Descripción',
-                            style: Theme.of(context).textTheme.headlineMedium,
+                          // Imagen o avatar del presidente
+                          Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 5,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 20,
+                                  spreadRadius: 5,
+                                ),
+                              ],
+                            ),
+                            child: ClipOval(
+                              child: president.image != null
+                                  ? Image.network(
+                                      president.image!,
+                                      width: 140,
+                                      height: 140,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return Container(
+                                          width: 140,
+                                          height: 140,
+                                          color: Colors.white,
+                                          child: const Icon(
+                                            Icons.person,
+                                            size: 80,
+                                            color: AppTheme.accentColor,
+                                          ),
+                                        );
+                                      },
+                                    )
+                                  : Container(
+                                      width: 140,
+                                      height: 140,
+                                      color: Colors.white,
+                                      child: const Icon(
+                                        Icons.person,
+                                        size: 80,
+                                        color: AppTheme.accentColor,
+                                      ),
+                                    ),
+                            ),
                           ),
-                          const Divider(),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 24),
                           Text(
-                            president.description!,
-                            style: Theme.of(context).textTheme.bodyLarge,
+                            president.fullName,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withOpacity(0.3),
+                                      offset: const Offset(0, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
+                                ),
+                            textAlign: TextAlign.center,
                           ),
+                          if (president.politicalParty != null) ...[
+                            const SizedBox(height: 12),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.5),
+                                  width: 2,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.flag,
+                                    color: Colors.white,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    president.politicalParty!,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
                   ),
+                ),
+                const SizedBox(height: 20),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      // Tarjeta de información del mandato
+                      _buildInfoCard(
+                        context,
+                        title: 'Información del Mandato',
+                        icon: Icons.account_balance,
+                        iconColor: AppTheme.accentColor,
+                        children: [
+                          InfoRow(
+                            label: 'ID',
+                            value: president.id.toString(),
+                            icon: Icons.fingerprint,
+                          ),
+                          InfoRow(
+                            label: 'Nombre',
+                            value: president.name,
+                            icon: Icons.person,
+                          ),
+                          if (president.lastName != null)
+                            InfoRow(
+                              label: 'Apellido',
+                              value: president.lastName!,
+                              icon: Icons.person_outline,
+                            ),
+                          if (president.startPeriodDate != null)
+                            InfoRow(
+                              label: 'Inicio del Periodo',
+                              value: president.startPeriodDate!,
+                              icon: Icons.calendar_today,
+                            ),
+                          if (president.endPeriodDate != null)
+                            InfoRow(
+                              label: 'Fin del Periodo',
+                              value: president.endPeriodDate!,
+                              icon: Icons.event,
+                            ),
+                          if (president.cityId != null)
+                            InfoRow(
+                              label: 'ID Ciudad',
+                              value: president.cityId.toString(),
+                              icon: Icons.location_city,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Tarjeta de descripción
+                      if (president.description != null)
+                        Card(
+                          elevation: 4,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              gradient: LinearGradient(
+                                colors: [Colors.white, Colors.red.shade50],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(20.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          color: AppTheme.accentColor.withOpacity(0.1),
+                                          borderRadius: BorderRadius.circular(12),
+                                        ),
+                                        child: const Icon(
+                                          Icons.description_outlined,
+                                          color: AppTheme.accentColor,
+                                          size: 24,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Text(
+                                        'Biografía',
+                                        style: Theme.of(context).textTheme.headlineMedium,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    president.description!,
+                                    style: Theme.of(context).textTheme.bodyLarge,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildInfoCard(
+    BuildContext context, {
+    required String title,
+    required IconData icon,
+    required Color iconColor,
+    required List<Widget> children,
+  }) {
+    return Card(
+      elevation: 4,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            colors: [Colors.white, Colors.grey.shade50],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: iconColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      icon,
+                      color: iconColor,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              ...children,
+            ],
+          ),
+        ),
       ),
     );
   }
