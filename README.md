@@ -2,7 +2,7 @@
 
 Aplicación Flutter que consume la API de Colombia para mostrar información sobre departamentos, presidentes, atractivos turísticos y aeropuertos del país.
 
-## 📋 Tabla de Contenidos
+## Tabla de Contenido
 
 - [Descripción](#descripción)
 - [API Utilizada](#api-utilizada)
@@ -17,11 +17,11 @@ Aplicación Flutter que consume la API de Colombia para mostrar información sob
 - [Ejemplo de Respuesta JSON](#ejemplo-de-respuesta-json)
 - [GitFlow](#gitflow)
 
-## 📱 Descripción
+## Descripción
 
 **Mi Colombia** es una aplicación móvil desarrollada en Flutter que permite explorar información oficial de Colombia a través de la API pública API-Colombia. La aplicación presenta un dashboard con 4 categorías principales: Departamentos, Presidentes, Atractivos Turísticos y Aeropuertos. Cada categoría muestra un listado completo y permite ver información detallada de cada elemento.
 
-## 🌐 API Utilizada
+## API Utilizada
 
 - **Base URL**: `https://api-colombia.com/api/v1`
 - **Documentación**: [API Colombia Swagger](https://api-colombia.com/swagger/index.html)
@@ -29,7 +29,7 @@ Aplicación Flutter que consume la API de Colombia para mostrar información sob
 
 La API Colombia es una API REST pública que proporciona información oficial sobre Colombia, incluyendo datos geográficos, políticos, turísticos y más.
 
-## 🔗 Endpoints Implementados
+## Endpoints Implementados
 
 ### 1. Departamentos (`/Department`)
 Información sobre los 32 departamentos de Colombia.
@@ -91,7 +91,7 @@ Aeropuertos nacionales e internacionales de Colombia.
 - Coordenadas (latitud y longitud)
 - ID de departamento y ciudad
 
-## 🏗️ Arquitectura del Proyecto
+## Arquitectura del Proyecto
 
 El proyecto sigue una arquitectura en capas (Layered Architecture) que separa las responsabilidades:
 
@@ -124,7 +124,7 @@ El proyecto sigue una arquitectura en capas (Layered Architecture) que separa la
 - **Mantenibilidad**: Código organizado y fácil de mantener
 - **Escalabilidad**: Fácil agregar nuevos endpoints o funcionalidades
 
-## 📦 Paquetes Utilizados
+## Paquetes Utilizados
 
 ### Dependencias principales
 
@@ -154,7 +154,7 @@ dependencies:
 
 3. **flutter_dotenv (^5.1.0)**: Permite cargar variables de entorno desde un archivo `.env`, manteniendo configuraciones sensibles fuera del código.
 
-## 🚀 Instalación y Configuración
+## Instalación y Configuración
 
 ### Requisitos previos
 
@@ -265,7 +265,7 @@ context.go('/departments/5');
 context.goNamed('department-detail', pathParameters: {'id': '5'});
 ```
 
-## 🔄 Estados de la Aplicación
+## Estados de la Aplicación
 
 La aplicación maneja tres estados principales en todas las vistas de listado y detalle:
 
@@ -318,78 +318,7 @@ try {
 }
 ```
 
-## 📸 Capturas de Pantalla
-
-### Dashboard
-La pantalla principal presenta 4 tarjetas interactivas, cada una representando un endpoint de la API:
-- Departamentos (icono de mapa, color azul)
-- Presidentes (icono de edificio gubernamental, color rojo)
-- Atractivos Turísticos (icono de paisaje, color verde)
-- Aeropuertos (icono de avión, color amarillo)
-
-### Lista de Departamentos
-Muestra todos los departamentos de Colombia con:
-- Avatar con la inicial del departamento
-- Nombre del departamento
-- Descripción breve
-- Indicador para ver más detalles
-
-### Detalle de Departamento
-Información completa incluyendo:
-- Nombre destacado
-- Descripción completa
-- Número de municipios
-- Superficie en km²
-- Población
-- Prefijo telefónico
-- Región a la que pertenece
-
-### Lista de Presidentes
-Muestra presidentes históricos con:
-- Avatar con icono de persona
-- Nombre completo
-- Partido político
-- Periodo presidencial
-
-### Detalle de Presidente
-Información completa incluyendo:
-- Imagen del presidente (si está disponible)
-- Nombre completo
-- Partido político
-- Fechas de inicio y fin de periodo
-- Descripción biográfica
-- Ciudad de nacimiento
-
-### Lista de Atractivos Turísticos
-Muestra lugares turísticos con:
-- Avatar con icono de paisaje
-- Nombre del atractivo
-- Descripción breve
-
-### Detalle de Atractivo Turístico
-Información completa incluyendo:
-- Galería de imágenes (si están disponibles)
-- Nombre del atractivo
-- Descripción detallada
-- Coordenadas geográficas
-- Ciudad donde se encuentra
-
-### Lista de Aeropuertos
-Muestra aeropuertos con:
-- Avatar con icono de avión
-- Nombre del aeropuerto
-- Códigos IATA y OACI
-- Tipo de aeropuerto
-
-### Detalle de Aeropuerto
-Información completa incluyendo:
-- Nombre del aeropuerto
-- Códigos IATA y OACI
-- Tipo de aeropuerto
-- Coordenadas geográficas
-- Departamento y ciudad
-
-## 📂 Estructura de Carpetas
+## Estructura de Carpetas
 
 ```
 lib/
@@ -445,7 +374,7 @@ lib/
 - **views/**: Pantallas principales de la aplicación
 - **widgets/**: Componentes reutilizables de UI
 
-## 📄 Ejemplo de Respuesta JSON
+## Ejemplo de Respuesta JSON
 
 ### Department
 
@@ -513,133 +442,3 @@ lib/
   "longitude": "-74.146947"
 }
 ```
-
-## 🔀 GitFlow
-
-El proyecto sigue el flujo de trabajo GitFlow con las siguientes ramas:
-
-### Estructura de ramas
-
-```
-main (producción)
-  └── dev (integración)
-       └── feature/parcial_api_colombia (desarrollo)
-```
-
-### Descripción de ramas
-
-1. **main**: Rama estable que contiene el código en producción
-2. **dev**: Rama de integración donde se prueban las características antes de pasar a producción
-3. **feature/parcial_api_colombia**: Rama de desarrollo donde se implementa el parcial
-
-### Flujo de trabajo
-
-1. **Crear rama de feature desde dev**
-```bash
-git checkout dev
-git checkout -b feature/parcial_api_colombia
-```
-
-2. **Realizar commits atómicos y descriptivos**
-```bash
-git add .
-git commit -m "feat: add Department model and service"
-git commit -m "feat: implement dashboard view with cards"
-git commit -m "fix: correct error handling in API services"
-git commit -m "docs: update README with installation steps"
-```
-
-3. **Abrir Pull Request de feature a dev**
-- Título descriptivo del PR
-- Descripción de los cambios realizados
-- Capturas de pantalla o evidencias
-- Lista de verificación de requisitos
-
-4. **Revisión y merge a dev**
-```bash
-git checkout dev
-git merge feature/parcial_api_colombia
-git push origin dev
-```
-
-5. **Merge de dev a main**
-```bash
-git checkout main
-git merge dev
-git push origin main
-```
-
-### Convenciones de commits
-
-- `feat:` Nueva funcionalidad
-- `fix:` Corrección de errores
-- `docs:` Cambios en documentación
-- `style:` Cambios de formato, no afectan el código
-- `refactor:` Refactorización de código
-- `test:` Agregar o modificar tests
-- `chore:` Tareas de mantenimiento
-
-### Ejemplo de commit descriptivo
-
-```bash
-git commit -m "feat: implement president list view with loading states
-
-- Add PresidentListView with FutureBuilder
-- Implement loading, success, and error states
-- Add navigation to detail view
-- Use reusable LoadingWidget and ErrorDisplayWidget"
-```
-
-## 👨‍💻 Decisiones Técnicas
-
-### ¿Por qué go_router?
-
-- Enrutamiento declarativo y type-safe
-- Soporte para deep linking
-- Manejo de parámetros de ruta
-- Fácil navegación programática
-- Ampliamente adoptado por la comunidad
-
-### ¿Por qué http en lugar de dio?
-
-- Más ligero y simple para las necesidades del proyecto
-- API directa y fácil de entender
-- Suficiente para peticiones GET básicas
-- Menor curva de aprendizaje
-
-### ¿Por qué flutter_dotenv?
-
-- Separación de configuración del código
-- Facilita el cambio de entorno (desarrollo/producción)
-- Evita hardcodear URLs y claves
-- Buenas prácticas de seguridad
-
-### Patrón de arquitectura
-
-Se eligió una arquitectura en capas simple porque:
-- Proyecto de tamaño mediano
-- Separación clara de responsabilidades
-- Fácil de entender y mantener
-- Escalable para agregar más endpoints
-
-## 📚 Recursos Adicionales
-
-- [Documentación oficial de Flutter](https://docs.flutter.dev/)
-- [API Colombia](https://api-colombia.com/)
-- [go_router documentation](https://pub.dev/packages/go_router)
-- [http package documentation](https://pub.dev/packages/http)
-- [flutter_dotenv documentation](https://pub.dev/packages/flutter_dotenv)
-
-## 📝 Licencia
-
-Este proyecto es de código abierto y está disponible bajo la licencia MIT.
-
-## 👤 Autor
-
-Desarrollado como parte del Parcial 2 - Electiva Profesional
-Universidad Católica de Oriente (Uceva)
-Semestre 8 - 2025
-
----
-
-**Mi Colombia** - Explorando los datos abiertos de Colombia 🇨🇴

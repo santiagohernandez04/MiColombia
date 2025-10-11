@@ -80,13 +80,14 @@ class _DashboardCardState extends State<DashboardCard>
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.all(16.0),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Ícono con gradiente y sombra
                   Container(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
@@ -100,19 +101,19 @@ class _DashboardCardState extends State<DashboardCard>
                       boxShadow: [
                         BoxShadow(
                           color: widget.color.withOpacity(0.4),
-                          blurRadius: 15,
-                          spreadRadius: 2,
-                          offset: const Offset(0, 6),
+                          blurRadius: 12,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 4),
                         ),
                       ],
                     ),
                     child: Icon(
                       widget.icon,
-                      size: 48,
+                      size: 40,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 14),
                   // Título
                   Text(
                     widget.title,
@@ -124,7 +125,7 @@ class _DashboardCardState extends State<DashboardCard>
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   // Descripción
                   Text(
                     widget.description,
@@ -133,7 +134,7 @@ class _DashboardCardState extends State<DashboardCard>
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 12),
                   // Indicador de navegación
                   Container(
                     padding: const EdgeInsets.all(8),
