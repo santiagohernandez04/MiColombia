@@ -5,6 +5,7 @@ import '../services/api_exception.dart';
 import '../widgets/loading_widget.dart';
 import '../widgets/error_widget.dart';
 import '../widgets/info_row.dart';
+import '../themes/app_theme.dart';
 
 /// Vista de detalle para un aeropuerto específico
 class AirportDetailView extends StatefulWidget {
@@ -68,125 +69,259 @@ class _AirportDetailViewState extends State<AirportDetailView> {
           final airport = snapshot.data!;
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Tarjeta de encabezado
-                Card(
-                  color: const Color(0xFFFCD116),
-                  child: Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: Column(
-                      children: [
-                        const Icon(
-                          Icons.flight,
-                          size: 64,
-                          color: Colors.black87,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          airport.name,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                color: Colors.black87,
-                                fontWeight: FontWeight.bold,
-                              ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    gradient: AppTheme.yellowGradient,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(32),
+                      bottomRight: Radius.circular(32),
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 10,
+                        offset: Offset(0, 5),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 16),
-
-                // Tarjeta de información
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Información General',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                        const Divider(),
-                        const SizedBox(height: 8),
-                        InfoRow(
-                          label: 'ID',
-                          value: airport.id.toString(),
-                          icon: Icons.fingerprint,
-                        ),
-                        if (airport.iataCode != null)
-                          InfoRow(
-                            label: 'Código IATA',
-                            value: airport.iataCode!,
-                            icon: Icons.code,
-                          ),
-                        if (airport.oaciCode != null)
-                          InfoRow(
-                            label: 'Código OACI',
-                            value: airport.oaciCode!,
-                            icon: Icons.code,
-                          ),
-                        if (airport.type != null)
-                          InfoRow(
-                            label: 'Tipo',
-                            value: airport.type!,
-                            icon: Icons.category,
-                          ),
-                        if (airport.departmentId != null)
-                          InfoRow(
-                            label: 'ID Departamento',
-                            value: airport.departmentId.toString(),
-                            icon: Icons.map,
-                          ),
-                        if (airport.cityId != null)
-                          InfoRow(
-                            label: 'ID Ciudad',
-                            value: airport.cityId.toString(),
-                            icon: Icons.location_city,
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                // Tarjeta de ubicación
-                if (airport.hasCoordinates)
-                  Card(
+                  child: SafeArea(
+                    bottom: false,
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: const EdgeInsets.all(32.0),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
+                          // Ícono del aeropuerto con efecto de elevación
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.2),
+                                  blurRadius: 15,
+                                  spreadRadius: 2,
+                                ),
+                              ],
+                            ),
+                            child: const Icon(
+                              Icons.flight_takeoff,
+                              size: 64,
+                              color: Color(0xFF003893),
+                            ),
+                          ),
+                          const SizedBox(height: 24),
+                          // Nombre del aeropuerto
                           Text(
-                            'Ubicación',
-                            style: Theme.of(context).textTheme.headlineMedium,
+                            airport.name,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                  color: Colors.black87,
+                                  fontWeight: FontWeight.bold,
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withOpacity(0.1),
+                                      offset: const Offset(0, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
+                                ),
+                            textAlign: TextAlign.center,
                           ),
-                          const Divider(),
-                          const SizedBox(height: 8),
-                          InfoRow(
-                            label: 'Latitud',
-                            value: airport.latitude!,
-                            icon: Icons.location_on,
-                          ),
-                          InfoRow(
-                            label: 'Longitud',
-                            value: airport.longitude!,
-                            icon: Icons.location_on,
+                          const SizedBox(height: 12),
+                          // Códigos del aeropuerto en chips
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            children: [
+                              if (airport.iataCode != null)
+                                _buildCodeChip('IATA', airport.iataCode!),
+                              if (airport.oaciCode != null)
+                                _buildCodeChip('OACI', airport.oaciCode!),
+                            ],
                           ),
                         ],
                       ),
                     ),
                   ),
+                ),
+                const SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      // Tarjeta de información general
+                      _buildInfoCard(
+                        context,
+                        title: 'Información General',
+                        icon: Icons.info_outline,
+                        iconColor: AppTheme.secondaryColor,
+                        children: [
+                          InfoRow(
+                            label: 'ID',
+                            value: airport.id.toString(),
+                            icon: Icons.fingerprint,
+                          ),
+                          if (airport.type != null)
+                            InfoRow(
+                              label: 'Tipo',
+                              value: airport.type!,
+                              icon: Icons.category,
+                            ),
+                          if (airport.departmentId != null)
+                            InfoRow(
+                              label: 'ID Departamento',
+                              value: airport.departmentId.toString(),
+                              icon: Icons.map,
+                            ),
+                          if (airport.cityId != null)
+                            InfoRow(
+                              label: 'ID Ciudad',
+                              value: airport.cityId.toString(),
+                              icon: Icons.location_city,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Tarjeta de ubicación
+                      if (airport.hasCoordinates)
+                        _buildInfoCard(
+                          context,
+                          title: 'Ubicación',
+                          icon: Icons.place,
+                          iconColor: AppTheme.accentColor,
+                          children: [
+                            InfoRow(
+                              label: 'Latitud',
+                              value: airport.latitude!,
+                              icon: Icons.my_location,
+                            ),
+                            InfoRow(
+                              label: 'Longitud',
+                              value: airport.longitude!,
+                              icon: Icons.explore,
+                            ),
+                          ],
+                        ),
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  // Widget helper para chips de código
+  Widget _buildCodeChip(String label, String code) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.secondaryColor,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: AppTheme.secondaryColor,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              code,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Widget helper para tarjetas de información con diseño mejorado
+  Widget _buildInfoCard(
+    BuildContext context, {
+    required String title,
+    required IconData icon,
+    required Color iconColor,
+    required List<Widget> children,
+  }) {
+    return Card(
+      elevation: 4,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            colors: [Colors.white, Colors.grey.shade50],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: iconColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      icon,
+                      color: iconColor,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              ...children,
+            ],
+          ),
+        ),
       ),
     );
   }

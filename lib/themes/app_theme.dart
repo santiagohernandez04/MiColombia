@@ -10,6 +10,32 @@ class AppTheme {
   static const Color cardColor = Colors.white;
   static const Color textPrimaryColor = Color(0xFF212121);
   static const Color textSecondaryColor = Color(0xFF757575);
+  static const Color greenColor = Color(0xFF009B3A); // Verde para diversidad
+  
+  // Gradientes temáticos
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [Color(0xFF003893), Color(0xFF0052CC)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient secondaryGradient = LinearGradient(
+    colors: [Color(0xFFCE1126), Color(0xFFFF1744)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient yellowGradient = LinearGradient(
+    colors: [Color(0xFFFCD116), Color(0xFFFFD700)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient greenGradient = LinearGradient(
+    colors: [Color(0xFF009B3A), Color(0xFF00C853)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 
   /// Obtener el tema claro para la aplicación
   static ThemeData get lightTheme {
@@ -39,20 +65,22 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         titleTextStyle: TextStyle(
-          fontSize: 20,
+          fontSize: 22,
           fontWeight: FontWeight.bold,
           color: Colors.white,
+          letterSpacing: 0.5,
         ),
       ),
 
       // Tema de tarjetas
       cardTheme: CardThemeData(
         color: cardColor,
-        elevation: 2,
+        elevation: 3,
+        shadowColor: Colors.black26,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       ),
 
       // Tema de botones elevados
@@ -60,9 +88,10 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: secondaryColor,
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+          elevation: 3,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
       ),
@@ -70,49 +99,57 @@ class AppTheme {
       // Tema de texto
       textTheme: const TextTheme(
         displayLarge: TextStyle(
-          fontSize: 32,
+          fontSize: 34,
           fontWeight: FontWeight.bold,
           color: textPrimaryColor,
+          letterSpacing: -0.5,
         ),
         displayMedium: TextStyle(
           fontSize: 28,
           fontWeight: FontWeight.bold,
           color: textPrimaryColor,
+          letterSpacing: -0.3,
         ),
         displaySmall: TextStyle(
-          fontSize: 24,
+          fontSize: 26,
           fontWeight: FontWeight.bold,
           color: textPrimaryColor,
+          letterSpacing: 0,
         ),
         headlineMedium: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: textPrimaryColor,
+          letterSpacing: 0.15,
+        ),
+        titleLarge: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: textPrimaryColor,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: textPrimaryColor,
+          letterSpacing: 0.15,
         ),
         titleMedium: TextStyle(
           fontSize: 16,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w600,
           color: textPrimaryColor,
+          letterSpacing: 0.15,
         ),
         bodyLarge: TextStyle(
           fontSize: 16,
           color: textPrimaryColor,
+          height: 1.5,
         ),
         bodyMedium: TextStyle(
           fontSize: 14,
           color: textSecondaryColor,
+          height: 1.4,
         ),
       ),
 
       // Tema de decoración de inputs
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
         ),
         filled: true,
         fillColor: Colors.white,
