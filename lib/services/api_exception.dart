@@ -1,0 +1,19 @@
+/// Clase de excepción personalizada para errores de API
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode;
+
+  ApiException({
+    required this.message,
+    this.statusCode,
+  });
+
+  @override
+  String toString() {
+    if (statusCode != null) {
+      return 'ApiException: $message (Status code: $statusCode)';
+    }
+    return 'ApiException: $message';
+  }
+}
+
